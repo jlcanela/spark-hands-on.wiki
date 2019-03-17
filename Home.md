@@ -124,6 +124,39 @@ logs.map(_.getString(0)).filter(x => AccessLog.apply(x).isEmpty)
 http://localhost:4040/jobs/
 ```
 
+# User defined functions
+
+Define a simple test function:
+```
+import org.apache.spark.sql.functions.udf
+val addMark = udf { x: String => x + "!" }
+spark.sqlContext.udf.register("addMark", addMark)
+```
+
+How to use the function in SQL:
+```
+spark.sql("select addMark(day) from accesslog").take(1)
+```
+
+UDF can take multiple parameters:
+```
+val toDateTime = udf { (day: String, time: String) => day + "T" + time }
+spark.sqlContext.udf.register("toDateTime", toDateTime)
+```
+
+and then:
+```
+spark.sql("select toDateTime(day, time) from accesslog").take(1)
+```
+
+UDF can be useful but are no longer considered best practices.
+A new optimizer called Catalyst cannot work properly when using UDFs.
+
+# Catalyst optimizer ?
+
+https://databricks.com/blog/2015/04/13/deep-dive-into-spark-sqls-catalyst-optimizer.html
+
+
 # Reference
 
 https://legacy.gitbook.com/book/jaceklaskowski/mastering-spark-sql/details
