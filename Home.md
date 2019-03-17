@@ -2,6 +2,9 @@ Welcome to the spark-hands-on wiki!
 
 # Read data file 
 
+Initially Resilient Distributed Dataset
+And then DataFrame and ultimately DataSet.
+
 Use spark.read, spark.json, spark.parquet depending on the kind of data you want to load. 
 
 ```
