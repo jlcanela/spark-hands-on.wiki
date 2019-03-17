@@ -152,6 +152,14 @@ spark.sql("select toDateTime(day, time) from accesslog").take(1)
 UDF can be useful but are no longer considered best practices.
 A new optimizer called Catalyst cannot work properly when using UDFs.
 
+# Extends alllog for inspection
+
+```alllogs
+.withColumn("method", regexp_extract(alllogs("request"), REQ_EX.toString, 1))
+.withColumn("uri", regexp_extract(alllogs("request"), REQ_EX.toString, 2))
+.withColumn("http", regexp_extract(alllogs("request"), REQ_EX.toString, 3))
+```
+
 # Catalyst optimizer ?
 
 https://databricks.com/blog/2015/04/13/deep-dive-into-spark-sqls-catalyst-optimizer.html
