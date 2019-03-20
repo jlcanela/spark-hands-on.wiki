@@ -311,8 +311,15 @@ The following file format are supported: 
 * orc
 * text
 
-
 Daily text log file should be compressed to save I/O, it's not splittable but it's not a problem in this case.
 
 Some information here: http://aseigneurin.github.io/2016/11/08/spark-file-formats-and-storage-options.html
 
+# Tungsten format
+
+Let's have a look at https://www.slideshare.net/databricks/deep-dive-memory-management-in-apache-spark
+Slide 48 - 49
+
+# Catalyst optimizer
+
+Let's have a look at https://fr.slideshare.net/SparkSummit/deep-dive-into-catalyst-apache-spark-20s-optimizer-63071120
