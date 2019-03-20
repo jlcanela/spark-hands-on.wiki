@@ -305,6 +305,13 @@ We can then save the ip address with write:
 clearIp.write.csv("clear-ip.csv")
 ```
 
+Let's check what happened
+
+Another option:
+```
+clearIp.coalesce(1).write.option("header", "true").csv("clean-ip2.csv")
+```
+
 The following file format are supported: 
 * avro
 * parquet
