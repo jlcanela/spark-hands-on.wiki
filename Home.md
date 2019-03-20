@@ -297,6 +297,7 @@ How can we find the real IP address ? 
 val alldistinctip = spark.sql("select distinct(ip) from AccessLog")
 alldistinctip.createOrReplaceTempView("DistinctIp")
 val clearIp = spark.sql("select DistinctIp.ip, SuspiciousIp.sha1, SuspiciousIp.suspicious from SuspiciousIp left join DistinctIp on sha1(DistinctIp.ip) = SuspiciousIp.sha1")
+clearIp.cache
 clearIp.show(false)
 ```
 
