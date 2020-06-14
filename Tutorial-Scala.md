@@ -261,6 +261,7 @@ content.drop(1).take(2) // drop first line containing header and transform strin
 Example with Precipitation sample:
 ```
 case class PrecipitationSample(station: String, stationName: String, elevation: Double, latitude: Double, longitude: Double, date: String, hpcp: Int, measurement: String, qualityFlag: String)
+```
 
 The various errors which could happen are:
 * header not compliant: the expected header is not the right one
