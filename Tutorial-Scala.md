@@ -164,216 +164,152 @@ The tuples can contains multiple types:
 val tuple = (1, "A", 2.3)
 ```
 
-
-172  def convert(s : String) : (Int,Int) = s match { case Number(a, b) => (a.toInt, b.toInt) ; case _ => (-1, -1) }
-173  convert("1 1")
-174  (1,1)
-175  res93._1
-176  res93._2
-177  (1,2,3,4)
-178  res96._4
-179  Seq(1, 2, 3,4)
-180  f: String => TupleN => Int, String, .... ? strutured data
+Tuples can be used in conjonction with regular expressions to extract multiple values:
+```
+def convert(s : String) : (Int,Int) = s match { 
+  case Number(a, b) => (a.toInt, b.toInt)
+  case _ => (-1, -1)
+}
+convert("1 1")
 ```
 
-Using case class
+To extract the values from the tuple:
 ```
-TODO
-181  case class Person(firstname: String)
-182  case class Person(firstname: String)
-183  Person("Jean-Luc")
-184  res99.firstname
-185  case class Person(firstname: String, age: Int)
-186  case class Person(firstname: String, age: Int)
-187  Person("Jean-Luc", 47)
-188  val persons = Seq(res101)
-189  def personToFirstName(p: Person) = p.firstname
-190  persons.map(personToFirstName)
-191  Seq(1, 2).filter( _ == 1)
-192  Seq(1, 2).filter( _ % 2 == 0)
-193  Seq(1, 2).filter( _ % 2 == 1)
-194  Seq(1, 2).filter( _ >  1)
-195  Seq(1, 2).filter( (x : Int) => x >  1)
-196  Seq(1, 2).filter( (x : Int) => x >  1)
-197  Seq(1, 2).filter( (x : Int) => !(x >  1))
-198  // define sequence
-199  // map sequence
-200  // filter sequence
-201  // create structured data as case class
-202  // given we have a seq of persons
-203  // define a function, which takes a sequence of person, returns a sequence of persons whose age > 18
-204  case class Person(firstname: String, age: Int)
-205  case class Person(firstname: String, age: Int)
-206  Seq(1, 2).filter( (x : Int) => !(x >  1))
-207  case class Person(firstname: String, age: Int)
-208  case class Person(firstname: String, age: Int)
-209  Seq(45, 17, 30).filter( (x : Int) => (x > 18))
-210  def keepAdults(seq: Seq[Person]) : Seq[Person] = ???
-211  val pp = Seq(45, 17, 30)
-212  def isAdult(age: Int) = age > 18
-213  def isAdult(age: Int) = age > 18
-214  pp.filter(isAdult)
-215   def keepAdults(seq: Seq[Person]) : Seq[Person] = seq.filter(isAdult)
-216  def isAdult(person: Person): Boolean = ???
-217  def isAdult(person: Person): Boolean = ???
-218  def isAdult(person: Person): Boolean = ???
-219   def keepAdults(seq: Seq[Person]) : Seq[Person] = seq.filter(isAdult)
-220   def isAdult(age: Int) = age > 18
-221  case class Person(firstname: String, age: Int)
-222  val person1 = Person("Jean-Luc", 47)
-223  val person2 = Person("Shutima", 28)
-224  val person3 = Person(firstname="Segun", age = 16)
-225  val persons : Seq[Person] = Seq(person1, person2, person3)
-226  def filterForAdults(people: Seq[Person]) = {
-227  people.forall(person => person.age > 18) //vReturns true if all over 18 else false
-228  }
-229  filterForAdults(persons)
-230  def keepAdults(seq : Seq[Person]) : Seq[Person] = {
-231  seq.filter((p) => p.Age >= 18)
-232  }
-233  def compute = 1
-234  compute
-235  def compute = {
-236  1
-237  2
-238  3
-239  }
-240  compute
-241  def keepAdults(seq : Seq[Person]) : Seq[Person] = {
-242  seq.filter((p) => p.Age >= 18)
-243  def keepAdults(seq : Seq[Person]) : Seq[Person] = {
-244  seq.filter((p) => p.Age >= 18)
-245  }
-246  case class Person(firstname: String, age: Int)
-247  case class Person(firstname: String, age: Int)
-248  case class Person(firstname: String, age: Int)
+val tuple = (1,1)
+tuple._1
+tuple._2
+val tuple2 = (1,2,3,4)
+tuple2._4
+```
+
+To create a [case class](https://docs.scala-lang.org/tour/case-classes.html):
+```
+case class Person(firstname: String)
+val mike = Person("Mike")
+println(mike.firstname)
+
+case class Person(firstname: String, age: Int)
+val mike = Person("Mike", 27)
+```
+
+Case classes are used in conjonctions with methods and collections:
+```
+def personToFirstName(p: Person) = p.firstname
+val persons = Seq(mike)
+persons.map(personToFirstName)
+```
+
+Collections also have filter:
+```
+Seq(1, 2).filter( _ == 1) // keep all elements with value 1
+Seq(1, 2).filter( _ % 2 == 0) // keep all odd values
+Seq(1, 2).filter( _ % 2 == 1) // keep all even values
+Seq(1, 2).filter( _ >  1) // keep all values strictly greater than 1
+```
+
+Anonymous function can also be used:
+```
+Seq(1, 2).filter( (x : Int) => x >  1)
+Seq(1, 2).filter( (x : Int) => !(x >  1))
+```
+
+Exercice:
+* given we have a seq of persons
+* define a function, which takes a sequence of person, returns a sequence of persons whose age 
+```
+case class Person(firstname: String, age: Int)
+def isAdult(age: Int) = age > 18
+def keepAdults(seq: Seq[Person]) : Seq[Person] = seq.filter(isAdult)
+
+val person1 = Person("Mike", 27)
+val person2 = Person("Shutima", 28)
+val person3 = Person(firstname="Segun", age = 16)
+val persons : Seq[Person] = Seq(person1, person2, person3)
+keepAdults(persons)
 ```
 
 Example of data:
 ```
-249  // customerId
-250  // customerUniqueId
-251  //
-252  case class Customer(customerId: String, customerUniqueId: String, customerZipCode: String, customerCity: String)
-253  val customers = Seq(
-254  Customer("06b8999e2fba1a1fbc88172c00ba8bc7","861eff4711a542e4b93843c6dd7febb0","14409","franca","SP"),
-255  Customer("18955e83d337fd6b2def6b18a428ac77","290c77bc529b7ac935b93aa66c333dc3","09790","sao bernardo do campo","SP"))
-256  Seq(1, 2)
-257  Seq("a")
-258  Seq[String]
-259  case class Customer(customerId : String, customerUniqueId : String, customerZipCodePrefix : String, customerCity : String, customerState : String)
-260  Seq[cust = Customer(customer_id="06b8999e2fba1a1fbc88172c00ba8bc7", customer_unique_id="861eff4711a542e4b93843c6dd7febb0", customer_zip_code_prefix"14409", customer_city= "franca", customer_state="sp")]
-261   Customer(customer_id="06b8999e2fba1a1fbc88172c00ba8bc7", customer_unique_id="861eff4711a542e4b93843c6dd7febb0", customer_zip_code_prefix"14409", customer_city= "franca", customer_state="sp")
-262  val customers = Seq(
-263  Customer("06b8999e2fba1a1fbc88172c00ba8bc7","861eff4711a542e4b93843c6dd7febb0","14409","franca","SP"),
-264  Customer("18955e83d337fd6b2def6b18a428ac77","290c77bc529b7ac935b93aa66c333dc3","09790","sao bernardo do campo","SP"))
-265  "stest".startsWith("st")
-266  :history
-267  val customers = Seq(Customer("06b8999e2fba1a1fbc88172c00ba8bc7","861eff4711a542e4b93843c6dd7febb0","14409","franca","SP"), Customer("18955e83d337fd6b2def6b18a428ac77","290c77bc529b7ac935b93aa66c333dc3","09790","sao bernardo do campo","SP"))
-268   def extractCustomers(seq: Seq[Customer]): Seq[Customer] = {
-269  | seq.filter((p) => p.customerZipCode.startsWith("14"))
-270  def extractCustomer(seq: Seq[Customer]): Seq[Customer] = seq.filter((c) => c.zip_code.startsWith("14"))
-271  def extractCustomers(seq: Seq[Customer]): Seq[Customer] = {
-272  | seq.filter((p) => p.customerZipCode.startsWith("14"))
-273  def extractCustomers(seq: Seq[Customer]): Seq[Customer] = seq.filter((p) => p.customerZipCode.startsWith("14"))
+case class Customer(customerId : String, customerUniqueId : String, customerZipCodePrefix : String, customerCity : String, customerState : String)
+
+val customers = Seq(Customer("06b8999e2fba1a1fbc88172c00ba8bc7","861eff4711a542e4b93843c6dd7febb0","14409","franca","SP"), Customer("18955e83d337fd6b2def6b18a428ac77","290c77bc529b7ac935b93aa66c333dc3","09790","sao bernardo do campo","SP"))
+
+def extractCustomers(seq: Seq[Customer]): Seq[Customer] = seq.filter((p) => p.customerZipCode.startsWith("14"))
 ```
 
-Reading files:
+To download the file, curl is very often used from command files:
 ```
-274  // now let’s try to read the csv file manually using custom code
-275  // to download the file, one could use the curl command
-276  // curl https://www1.ncdc.noaa.gov/pub/data/cdo/samples/PRECIP_HLY_sample_csv.csv -o PRECIP_HLY_sample_csv.csv
-277  // man curl => provides all help you need to use curl
-278  // as you can see, a lot of parameters are related to encrytion, security and SSL
-279  // when you use a custom certificate, very often you get errors like curl: (60) SSL certificate problem: Invalid certificate chain
-280  // you can "fix" this when you know what you’re doing, but very often it’s a very bad "code smell"
-281  // very often in the internet, people will propose solutions like "http.sslVerify false"
-282  // in this case the SSL certificate will no longer be properly checked
-283  // it’s a WRONG SOLUTION, NEVER DEACTIVATE SECURITY IN PRODUCTION
-284  // use of -k / --insecure works, but better register the cacert
-285  // to do so --cacert <file>
-286  scala.io.Source.fromFile(new java.io.File("/home/jlcanela/PRECIP_HLY_sample_csv.csv")).toList
-287  scala.io.Source.fromFile(new java.io.File("/home/jlcanela/PRECIP_HLY_sample_csv.csv"))
-288  scala.io.Source.fromFile(new java.io.File("/home/jlcanela/PRECIP_HLY_sample_csv.csv")).getLines.toList
-289  scala.io.Source.fromFile(new java.io.File("/home/jlcanela/PRECIP_HLY_sample_csv.csv")).getLines.toList.take(2)
-290  scala.io.Source.fromFile(new java.io.File("/home/jlcanela/PRECIP_HLY_sample_csv.csv")).getLines.toList.take(2).foreach(println)
-291  scala.io.Source.fromFile(new java.io.File("/home/jlcanela/PRECIP_HLY_sample_csv.csv")).getLines.toList.drop(1).take(2).foreach(println)
-292  scala.io.Source.fromFile(new java.io.File("/home/jlcanela/PRECIP_HLY_sample_csv.csv")).getLines.toList.drop(1).take(2).map(split(","))
-293  scala.io.Source.fromFile(new java.io.File("/home/jlcanela/PRECIP_HLY_sample_csv.csv")).getLines.toList.drop(1).take(2).map(_.split(","))
+// man curl => provides all help you need to use curl
+curl https://www1.ncdc.noaa.gov/pub/data/cdo/samples/PRECIP_HLY_sample_csv.csv -o PRECIP_HLY_sample_csv.csv
+```
+
+Regarding security with CURL:
+* a lot of parameters are related to encrytion, security and SSL
+* when you a custom certificate is used, very often curl generates error like ": (60) SSL certificate problem: Invalid certificate chain"
+  * very often it’s a very bad "code smell" or "configuration smell"
+  * people will propose solutions like "http.sslVerify false", and for curl use of "-k" or "--insecure"
+  * in this case the SSL certificate will no longer be properly checked
+  * it’s a WRONG SOLUTION, NEVER DEACTIVATE SECURITY IN PRODUCTION
+* a better solution is to register the cacert using "--cacert <file>"
+
+To read the file using scala library:
+```
+val content = scala.io.Source.fromFile(new java.io.File("/home/jlcanela/PRECIP_HLY_sample_csv.csv")).getLines.toList
+content.drop(1).take(2) // drop first line containing header and transform string to collection using "," separator
 ```
 
 Example with Precipitation sample:
 ```
-TODO
-294  val a : Float = 1.
-295  val a : Float = 1.
-296  ;
-297  val a = 1.
-298  ;
-299  val a = 1.0
-300  val a: Single = 1.0
-301  case class PrecipitationSample(station: String, stationName: String, elevation: Double, latitude: Double, longitude: Double, date: String, hpcp: Int, measurement: String, qualityFlag: String)
-302  //COOP:310301,ASHEVILLE NC US,682.1,35.5954,-82.5568,20100101 00:00,99999,],
-303  "COOP:310301,ASHEVILLE NC US,682.1,35.5954,-82.5568,20100101 00:00,99999,], "
-304  res14.split(",")
-305  res15.length
-306  // header not compliant
-307  // header is different
-308  // blank space => header name is different
-309  // separator could be different
-310  // separator also used in the data
-311  // encoding
-312  // UTF8 -> Unicode
-313  "é".getBytes("UTF-8")
-314  // encoding mismatch
-315  // datetime representation
-316  // datetime value dependant of context
-317  // locale
-318  // datetime representation
-319  // currency
-320  // numbers
-321  // culture
-322  // represnetation for each value
-323  // memory issues
-324  /// to resume
-325  for data to be properly defined
-326  // for data to be properly defined
-327  // what is the data we want ? 
-328  // order of columns
-329  // => order of data
-330  // data representation => datatype
-331  // caution for data exchange
-332  """STATION STATION_NAME    ELEVATION       LATITUDE        LONGITUDE       DATE    HPCP    Measurement Flag       Quality Flag
-333  COOP:310301        ASHEVILLE NC US 682.1   35.5954 -82.5568        20100101 00:00  99999   ]
-334  COOP:310301        ASHEVILLE NC US 682.1   35.5954 -82.5568        20100101 01:00  0       g
-335  COOP:310301        ASHEVILLE NC US 682.1   35.5954 -82.5568        20100102 06:00  1
-336  """
-337  val data = res18
-338  val data = """STATION      STATION_NAME    ELEVATION       LATITUDE        LONGITUDE       DATE    HPCP    Measurement Flag        Quality Flag
-339  COOP:310301        ASHEVILLE NC US 682.1   35.5954 -82.5568        20100101 00:00  99999   ]
-340  COOP:310301        ASHEVILLE NC US 682.1   35.5954 -82.5568        20100101 01:00  0       g
-341  COOP:310301        ASHEVILLE NC US 682.1   35.5954 -82.5568        20100102 06:00  1
-342  """
-343  val data="""STATION,STATION_NAME,ELEVATION,LATITUDE,LONGITUDE,DATE,HPCP,Measurement Flag,Quality Flag
-344  COOP:310301,ASHEVILLE NC US,682.1,35.5954,-82.5568,20100101 00:00,99999,],
-345  COOP:310301,ASHEVILLE NC US,682.1,35.5954,-82.5568,20100101 01:00,0,g,
-346  COOP:310301,ASHEVILLE NC US,682.1,35.5954,-82.5568,20100102 06:00,1, ,
-347  """
-348  data.split("\n")
-349  data.split("\n").foreach(println)
-350  val seq = ("a", "b")
-351  val seq = Seq("a", "b")
-352  val Seq(a, b) = seq
+case class PrecipitationSample(station: String, stationName: String, elevation: Double, latitude: Double, longitude: Double, date: String, hpcp: Int, measurement: String, qualityFlag: String)
+
+The various errors which could happen are:
+* header not compliant: the expected header is not the right one
+* header is different
+  * because of blank space
+  * because of order of columns
+* data is invalid
+  * because of use of another separator instead of the expected one
+  * separator also used in the data and causes a column mismatch in the extracted data
+  * encoding mismatch: encoding is not the expected one 
+  * datetime representation is not the expected one
+    * datetime value can also be dependant of context
+  * locale could be incorrect, which causes issues with datetime representation / currency / numbers
+* data is too big and causes memory issues
+
+Regarding String encoding, to get the corresponding bytes from a String
+```
+// UTF8 -> Unicode
+"é".getBytes("UTF-8")
+```
+
+To get the CSV content:
+```
+val data="""STATION,STATION_NAME,ELEVATION,LATITUDE,LONGITUDE,DATE,HPCP,Measurement Flag,Quality Flag
+COOP:310301,ASHEVILLE NC US,682.1,35.5954,-82.5568,20100101 00:00,99999,],
+COOP:310301,ASHEVILLE NC US,682.1,35.5954,-82.5568,20100101 01:00,0,g,
+COOP:310301,ASHEVILLE NC US,682.1,35.5954,-82.5568,20100102 06:00,1, ,
+"""
+```
+
+To display the data:
+```
+data.split("\n").foreach(println)
+```
+
+Assignement to val or var:
+```
+val seq = Seq("a", "b")
+val Seq(a, b) = seq
 ```
 
 Example with "_":
 ```
 353  person
 354  case class Person(firstName: String, age: Int)
-355  val jeanluc = Person("Jean-Luc", 47)
-356  val Person(firstName, age) = jeanluc
-357  val Person(firstName, _) = jeanluc
-358  val firstName = jeanluc.firstName
+355  val mike= Person("Mike", 27)
+356  val Person(firstName, age) = mike
+357  val Person(firstName, _) = mike
+358  val firstName = mike.firstName
 ```
 
 Example with List:
@@ -440,19 +376,20 @@ Example with List:
 
 Example with assignation of values:
 ```
-417  val a = 1
-418  val a, b = 1
-419  person
-420  case class Person(firstName: String, age: Int)
-421  case class Person(firstName: String, age: Int)
-422  case class Person(firstName: String, age: Int)
-423  val jeanluc = Person("jean-luc", 47)
-424  val Person(a, b)  = jeanluc
-425  val (a, b)  = Seq(1, 2)
-426  val Seq(a, b)  = Seq(1, 2)
-427  val List(a, b)  = List(1, 2)
-428  val a :: b   = List(1, 2)
+val a = 1
+val a, b = 1
+case class Person(firstName: String, age: Int)
+
+val mike= Person("Mike", 27)
+val Person(a, b)  = mike
+
+val (a, b)  = Seq(1, 2)
+val Seq(a, b)  = Seq(1, 2)
+val List(a, b)  = List(1, 2)
+val a :: b   = List(1, 2)
 ```
+
+Note that colon  "::" extraction operator can extract head and tail of the List
 
 Converting case of a string: 
 ```
