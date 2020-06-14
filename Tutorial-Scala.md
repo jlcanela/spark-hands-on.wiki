@@ -108,6 +108,7 @@ It can also be used directly with Regular Expressions:
 Pattern matching is using internally the unapplySeq function:
 ```
 T.unapplySeq("t")
+```
 
 More complex regular expressions can be used:
 ```
