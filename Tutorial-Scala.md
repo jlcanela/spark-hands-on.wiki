@@ -87,8 +87,9 @@ Integer.parseInt("1") // returns 1 using Integer class
 val T = "t".r  // creates a regular expression to find all the "t" in the target string
 T.findAllIn("test") // will find all "t" in the string
 T.findAllIn("t12abc").toList // convert the Seq into a List
+```
 
-Pattern matching is can be simple construct:
+Pattern matching can be simple construct:
 ```
 1 match {
   case 1 => println("good")
