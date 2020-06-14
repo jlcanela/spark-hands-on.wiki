@@ -80,131 +80,86 @@ The String class or Integer class allows parsing of String value into Integer:�
 Integer.parseInt("1") // returns 1 using Integer class
 ```
 
-Using REGEX:
+[Regular Expressions](https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html) are a powerful tool for the Data Engineer :
 ```
-TODO: 
- 55  a[0]
- 56  a(0)
- 57  a.apply(1)
- 58  a.substring(0,1)
- 59  a.substring(0,1).toInt
- 60  "".toInt
- 61  val a = "A1B"
- 62  // not_a_number number not_a_number
- 63  val a = "AA1B"
- 64  val a = "AA1232BUEUÉ"
- 65  ".".r
- 66  res21.findAllIn("test")
- 67  res21.findAllIn("test").toLIST
- 68  res21.findAllIn("test").toList
- 69  val T = "t".r
- 70  T.findAllIn("test")
- 71  T.findAllIn("test").toList
- 72  T.findAllIn("t12abc").toList
- 73  // pattern matching
- 74  T
- 75  1 match {
- 76  case 1 => println("good")
- 77  case 2 => println("bad")
- 78  }
- 79  "t" match {
- 80  case T(variable) => println(variable)
- 81  case _ => println("not found")
- 82  }
- 83  T
- 84  T.unapplySeq("t")
- 85  T
- 86  "t".r.findAllIn("t12abc").toList
- 87  "t12".r.findAllIn("t12abc").toList
- 88  "[t]12".r.findAllIn("t12abc").toList
- 89  "t\d2".r.findAllIn("t12abc").toList
- 90  "t\\d2".r.findAllIn("t12abc").toList
- 91  "t\\d\\d".r.findAllIn("t12abc").toList
- 92  "t[\\d]*".r.findAllIn("t12abc").toList
- 93  "t[\\d]*".r.findAllIn("t123abc").toList
- 94  "t[\\d]*".r.findAllIn("t1234abc").toList
- 95  "t\\d*".r.findAllIn("t1234abc").toList
- 96  "t\\d+".r.findAllIn("t1234abc").toList
- 97  "t\\d+".r.findAllIn("ta1234abc").toList
- 98  "t\\d*".r.findAllIn("ta1234abc").toList
- 99  "t\\d{2}".r.findAllIn("ta1234abc").toList
-100  "t\\d{2}".r.findAllIn("t1234abc").toList
-101  "t\\d{2,4}".r.findAllIn("t1234abc").toList
-102  "t|T\\d{2,4}".r.findAllIn("t1234abc").toList
-103  "t|T\\d{2,4}".r.findAllIn("T1234abc").toList
-104  "(t|T)\\d{2,4}".r.findAllIn("T1234abc").toList
-105  "(t|T)\\d{2,4}".r.findAllIn("t1234abc").toList
-106  val REGEX = "(t|T)\\d{2,4}".r
-107  "t1234abc" match {
-108  case REGEX(variable) => println(variable)
-109  case _ => println("notfound")
-110  }
-111  val REGEX = "(t|T)\\d{2,4}abc".r
-112  "t1234abc" match {
-113  case REGEX(variable) => println(variable)
-114  case _ => println("notfound")
-115  }
-116  ’\d’
-117  "\\d"
-118  "\\d".r
-119  :history
-120  :history 100
-121  REGEX
-122  REGEX.findFirstIn("t1245abc")
-123  "t1234abc" match {
-124   case REGEX(variable) => variable
-125  case _ => ""
-126  }
-127  "\\D".r.findFirstIn("n")
-128  "\\D*".r.findFirstIn("n")
-129  "\\D*".r.findFirstIn("nnnnnn")
-130  "\\D*".r.findFirstIn("1nnnnnn")
-131  "\\D*".r.findFirstIn("nnnnnn1")
-132  "(\\D*)\d*".r.findFirstIn("nnnnnn1")
-133  "(\\D*)\\d*".r.findFirstIn("nnnnnn1")
-134  val R = "(\\D*)\\d*".r
-135  "nnnnnnn1" match { case R(v) => v ; case _ => "" }
-136  "nnnnnnn1bbbb" match { case R(v) => v ; case _ => "" }
-137  1
-138  val R = "\\D*(\\d*)\\D*".r
-139  "nnnnnnn1bbbb" match { case R(v) => v ; case _ => "" }
-140  val Number = "\\D*(\\d*)\\D*".r
-141  "nnnnnnn1bbbb" match { case Number(v) => v ; case _ => "" }
-142  "nnnnnnn1bbbb" match { case "\\D*(\\d*)\\D*".r(v) => v ; case _ => "" }
-143  val myvalues = Seq("1", "2", "A1", "1A", "A1B", "AAAA12222AAAA")
-144  def convert(s: String) : Int = ???
-145  myvalues.map(convert)
-146  "nnnnnnn1bbbb" match { case Number(v) => v ; case _ => "" }
-147  "nnnnnnn1bbbb" match { case Number(v) => v ; case _ => "" }.toInt
-148  ("nnnnnnn1bbbb" match { case Number(v) => v ; case _ => "" }).toInt
-149  "nnnnnnn1bbbb" match { case Number(v) => v ; case _ => "" }.toInt"nnnnnnn1bbbb" match { case Number(v) => v ; case _ => "" }
-150  "nnnnnnn1bbbb" match { case Number(v) => v ; case _ => "" }
-151  def convert(s : String) : Int = {
-152  val Number = "\\D*(\\d*)\\D*".r
-153  s match { case Number(v) => v.toInt ; case _ => -1 }
-154  }
-155  myvalues.map(convert)
-156  Integer.MAX_VALUE
-157  Integer.MIN_VALUE
-158  Number.findFirstIn("t")
-159  Number
-160  Number.unapplySeq("t")
-161  s match { case Number(v) => v.toInt ; case _ => -1 }
-162  "t"  match { case Number(v) => v.toInt ; case _ => -1 }
-163  convert("")
-164  val Number = "\\D*(\\d+)\\D*".r
-165  def convert(s : String) : Int = s match { case Number(v) => v.toInt ; case _ => -1 }
-166  convert("t")
-167  convert("t)
-168  convert("")
-169  Number.unapplySeq("t")
-170  val Number = "(\\d+)\\D+(\\d+)".r
-171  Number.unapplySeq("1 1")
+val T = "t".r  // creates a regular expression to find all the "t" in the target string
+T.findAllIn("test") // will find all "t" in the string
+T.findAllIn("t12abc").toList // convert the Seq into a List
+
+Pattern matching is can be simple construct:
+```
+1 match {
+  case 1 => println("good")
+  case 2 => println("bad")
+}
 ```
 
-Using tuples: 
+It can also be used directly with Regular Expressions:
 ```
-TODO
+"t" match {
+  case T(variable) => println(variable)
+  case _ => println("not found")
+}
+```
+
+Pattern matching is using internally the unapplySeq function:
+```
+T.unapplySeq("t")
+
+More complex regular expressions can be used:
+```
+"t|T\\d{2,4}".r.findAllIn("T1234abc").toList
+```
+
+Using a capture group with "()" and greedy quantifiers "{}" is very useful:
+```
+val REGEX = "(t|T)\\d{2,4}".r
+"t1234abc" match {
+  case REGEX(variable) => println(variable)
+  case _ => println("notfound")
+}
+```
+
+Don’t forget to explore others regular expressions constructs:
+```
+"\\d".r // to find digits
+"\\D".r // to find non digits
+"[a-z]".r // to find characters between ’a’ and ’z’
+"a+b*".r // to find at least one ’a’ and zero or more ’b’
+```
+
+To display the console history:
+```
+:history
+```
+
+To parse a number between non numbers: 
+```
+val Number = "\\D*(\\d+)\\D*".r
+def convert(s : String) : Int = s match { case Number(v) => v.toInt ; case _ => -1 }
+
+val myvalues = Seq("1", "2", "A1", "1A", "A1B", "AAAA12222AAAA")
+myvalues.map(convert)
+```
+
+Note that using value '-1' to mean 'not a valid value' can done using either Null or Option patterns. The '+' is important in the regular expression, it prevents the error case when an empty string is parsed and toInt function is called with empty string which causes an error.
+
+Multiple capture groups in the regular expression enables extraction of multiple values:
+```
+val Number = "(\\d+)\\D+(\\d+)".r
+Number.unapplySeq("1 1")
+```
+
+A tuples contains multiple values: 
+```
+val tuple = (1, 2, 3)
+```
+
+The tuples can contains multiple types:
+```
+val tuple = (1, "A", 2.3)
+```
+
 
 172  def convert(s : String) : (Int,Int) = s match { case Number(a, b) => (a.toInt, b.toInt) ; case _ => (-1, -1) }
 173  convert("1 1")
