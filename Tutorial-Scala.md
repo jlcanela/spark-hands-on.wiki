@@ -25,13 +25,15 @@ To define a variable with the associated type: 
 ```
 val aInt: Int = 1 
 val anotherInt: Int = "q" // will fail, a string cannot be associated to an Int
+```
 
 To define a simple function:
 ```
 def myFunc() = "hello"  // the simplest function
 ```
 
-[string interpolation](https://docs.scala-lang.org/overviews/core/string-interpolation.html) is very useful:
+[String interpolation](https://docs.scala-lang.org/overviews/core/string-interpolation.html) is very useful:
+```
 def greeting(name: String) = s"hello ${name}"  // this is called string interpolation 
 greeting("Mike") // will return the string "hello Mike"
 ```
