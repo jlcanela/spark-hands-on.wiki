@@ -215,7 +215,7 @@ Seq(1, 2).filter( (x : Int) => !(x >  1))
 
 Exercice:
 * given we have a seq of persons
-* define a function, which takes a sequence of person, returns a sequence of persons whose age 
+* define a function, which takes a sequence of person, returns a sequence of persons whose age is greater than 18.
 ```
 case class Person(firstname: String, age: Int)
 def isAdult(age: Int) = age > 18
