@@ -271,5 +271,36 @@ val fixedPoint = (amount * 100).toInt
 //fixedPoint: Int = 1025
 ```
 
+## Using try/catch to catch errors
+
+We can use try/catch construct to manage errors:
+```
+def convertToValue(s: String) = try { 
+  s.toLong 
+} catch { 
+  case _ : Throwable => 0L 
+} 
+convertToValue("0")
+// 0
+convertToValue("0a")
+// 0
+```
+
+It’s not possible to differentiate the case when there is an error and the case there is no error.
+
+Another way to do it is to use an Option Data Type: 
+```
+def convertToValue(s: String) = try { 
+  Some(s.toLong)
+} catch { 
+  case _ : Throwable => None
+} 
+scala> convertToValue("10")
+// Option[Long] = Some(10)
+
+scala> convertToValue("10a")
+// : Option[Long] = None
+```
+
 
 
