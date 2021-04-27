@@ -339,3 +339,21 @@ def composedFunction(s: String) = convertToValue(s).map(multiplyByTwo).flatten
 composedFunction("1")
 // Some(2)
 ``` 
+
+
+We can also use the flatMap method:
+```
+// f: A => B, g: B => C, h = f andThen g
+// f: String => Option[Long], g : Long => Option[Long], h = f ~~~~ g 
+def composedFunction(s: String) = convertToValue(s).flatMap(multiplyByTwo)
+composedFunction("1")
+// Some(2)
+```
+
+Another way to do it is to use the for comprehension:
+```
+def composedFunction(s: String) = for {
+r <- convertToValue(s)
+d <- multiplyByTwo(r)
+} yield d 
+```
