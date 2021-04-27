@@ -6,16 +6,22 @@ More details about types system in scala : https://docs.scala-lang.org/tour/un
 Here are some examples of AnyVal values (Double, Float, Long, Int, Short, Byte, Unit, Boolean, Char)
 
 1 is an Int, an Integer value between Int.MinValue = -2147483648 and Int.MaxValue = 2147483647
+```
 > 1 
 res1: 1
+```
 
 1L is a Long, a Long Integer value between Long.MinValue = -9223372036854775808 and Long.MaxValue = 9223372036854775807
+```
 > 1L
 res2: Long = 1
+```
 
 1f is a Float, a Floating Point value with Simple precision between Float.MinValue = -3.4028235E38 and Float.MaxValue = 3.4028235E38
+```
 > 1f
 res3: Float = 1.0
+```
 
 1d is a Double, a Floating Point value with Double precision between Double.MinValue = -1.7976931348623157E308 and Double.MaxValue = 1.7976931348623157E308
 ```
@@ -24,9 +30,10 @@ res4: Double = 1.0
 ```
 
 'c' is the char c, an unicode character with a value between 0x0000 and 0xFFFF
+```
 > 'c'
 res5: Char = c
-
+```
 
 AnyRef values that references an "Object" in memory (aka, a Pointer)
 
@@ -35,79 +42,105 @@ Example of a Person case class:
 case class Person(firstName: String, lastName: String)
 
 
-> case class Person(firstName: String, lastName: String)
+```> case class Person(firstName: String, lastName: String)
 defined class Person
-
 > val johnDoe = Person("John", "Doe")
 johnDoe: Person = Person(John,Doe)
+```
 
 It is possible to extract a field from a case class 
+```
 > val firstName = johnDoe.firstName
 firstName: String = John
+```
 
 A tuple is a combination of multiple values similar to case classes
+```
 > val tupleJohn = ("John", "Doe", 25)
 tupleJohn: (String, String, Int) = (John,Doe,25)
+```
 
 It is possible to extract a field from a tuple 
+```
 > val lastName = tupleJohn._2
 lastName: String = Doe
+```
 
 An array is an array of values 
+```
 > val arr = Array(1, 2, 3)
 arr: Array[Int] = Array(1, 2, 3)
+```
 
 Array is a generic class, its type parameter T describes the type of the values inside the Array
 arr is an Array of Int 
 
+```
 > val arrString = Array("1", "2", "3")
 arrString: Array[String] = Array(1, 2, 3)
+```
 
 What happen if we mix String and Int ? 
 
+```
 > val arrAny = Array(1, "2", 3)
 arrAny: Array[Any] = Array(1, 2, 3)
+```
 
 The common ancestor between Int and String is Any, the type is automatically inferred by scala compiler. 
 It is considered a best practice to always define the expected type. 
 
 If we want to avoid getting an Array[Any], we could do the following:
+```
 > val dataToProcess = Array(1, "2", 3)
 > val dataToProcess = Array(1.toString, "2".toString, 3.toString)
+```
 
 If we apply a transformation for each element, scala compiler is inferring the correct type. 
 
 It is possible to apply the same transformation to an Array using the map method. 
+```
 val dataToProcess = Array(1, "2", 3)
 def convertToString(a: Any) = a.toString
 val arrString2 = dataToProcess.map(convertToString)
 arrString2: Array[String] = Array(1, 2, 3)
+```
 
 it is possible to define directly an anonymous function: 
+```
 dataToProcess.map(anything => anything.toString)
+```
 
 if we specify the type of the parameters it produces a compilation error: 
+```
 dataToProcess.map(anything: Any => anything.toString)
 <console>:26: error: not found: value anything
        dataToProcess.map(anything: Any => anything.toString)
+```
 
 The solution is to use the bracket () to indicate to the scala compiler that (anything: Any) is the parameter of the function 
 dataToProcess.map((anything: Any) => anything.toString)
 
 If we consider the following function 
+```
 def convertIntToString(a: Int): String = a.toString
 convertIntToString: (a: Int)String
+```
 
 We can use it directly:
+```
 val s = convertIntToString(1)
 s: String = 1
+```
 
 If we try to use it as a parameter of a function taking a parameter of a different type, the compiler warns us: 
+```
 dataToProcess.map(convertIntToString)
 <console>:28: error: type mismatch;
  found   : Int => String
  required: Any => ?
        dataToProcess.map(convertIntToString)
+```
 
 A case class is a "Product" class, it provides a set of functions
 - allowing safe use of object inside hash collections such as HashMap
@@ -117,20 +150,26 @@ A case class is a "Product" class, it provides a set of functions
   - productElement(i: Int): to retreive a given attribute 
 
 Let’s assign the case class constructor to a value : 
+```
 val constructor = Person.apply _
 val p = createPerson("firstName", "lastName")
+```
 
 There are similarities between tuples and product classes. 
 
 If we consider the tuple t1: 
+```
 val t1 = ("John", "Smith")
+```
 
 If we use the helper function tupled, transforming a multi-parameters functions into a function with a single tuple parameter 
-
+```
 val tupleConstructor = createPerson.tupled
-
 val p = tubleConstructor(t1)
+```
 
 Combine case classes and collections such as Arrays : 
+```
 val persons = Array(johnDoe)
 val persons = Array(johnDoe, Person("Melinda", "May")
+```
