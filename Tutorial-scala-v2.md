@@ -184,3 +184,45 @@ Combine case classes and collections such as Arrays : 
 val persons = Array(johnDoe)
 val persons = Array(johnDoe, Person("Melinda", "May")
 ```
+
+## Compatibility of type
+
+When we define an Any variable, it’s possible to assign to it an Int type: 
+```
+val i : Int = 1
+var a : Any = "a"
+a = i 
+```
+
+Even if the type are not the same, the internal value is the same, and equality is fine: 
+``` 
+i == a
+true 
+```
+
+Does it work for arrays ? 
+```
+val intArray = Array(1,2,3)
+var anyArray : Array[Any] = Array(1,2)
+anyArray = intArray
+<console>:27: error: type mismatch;
+ found   : Array[Int]
+ required: Array[Any]
+Note: Int <: Any, but class Array is invariant in type T.
+You may wish to investigate a wildcard type such as `_ <: Any`. (SLS 3.2.10)
+       anyArray = intArray
+```
+
+Arrays are invariant and we must have exactly the right type
+
+Does it work for other scala collections ? 
+```
+val intSeq = Seq(1,2,3)
+var anySeq : Seq[Any] = Seq()
+anySeq = intSeq
+```
+
+Scala collections are covariant: Option, Seq, List, Map.
+
+
+
