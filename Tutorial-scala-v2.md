@@ -224,5 +224,6 @@ anySeq = intSeq
 
 Scala collections are covariant: Option, Seq, List, Map.
 
-
+Variance of functions is not in the scope of the course. 
+For more details regarding the variance: https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)
 
