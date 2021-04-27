@@ -18,8 +18,10 @@ res2: Long = 1
 res3: Float = 1.0
 
 1d is a Double, a Floating Point value with Double precision between Double.MinValue = -1.7976931348623157E308 and Double.MaxValue = 1.7976931348623157E308
-> 1d
+```
+1d
 res4: Double = 1.0
+```
 
 'c' is the char c, an unicode character with a value between 0x0000 and 0xFFFF
 > 'c'
