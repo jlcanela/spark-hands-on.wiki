@@ -227,3 +227,49 @@ Scala collections are covariant: Option, Seq, List, Map.
 Variance of functions is not in the scope of the course. 
 For more details regarding the variance: https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)
 
+## Data Quality
+
+If we define the following case class: 
+```
+case class Person(firstName: String, lastName: String, age: Int)
+```
+
+It’s possible to assign negative age to a person, this imply a lot of questions to be answered regarding data processing. 
+```
+val johnSmith = Person("John", "Smith", -50)
+```
+
+To be sure the person class is created correctly = with only acceptable values, one can use a constructor function so that only valid instances of Person can be created. 
+
+## Issues with Double
+
+Because of how double precision floating point numbers are managed by the CPU, the error computation can have a significant impact:
+```
+val maxDouble = Double.MaxValue
+maxDouble - 1
+(maxDouble - 1) == maxDouble 
+val minDouble = Double.MinValue
+(minDouble + 1) == minDouble
+```
+
+For more details on Double precision floating point numbers : https://en.wikipedia.org/wiki/Double-precision_floating-point_format.
+
+A solution is to use BigDecimal:
+```
+val a = BigDecimal.long2bigDecimal(1000000000000000001L)
+// a: scala.math.BigDecimal = 1000000000000000001
+val b = a * a *a
+//b: scala.math.BigDecimal = 1.000000000000000003000000000000000E+54
+```
+
+Sometimes the additional computational cost of BigDecimal is a problem. A more simple solution, the fixed point numbers is often used. 
+```
+val amount = 10.25  // €
+// amount: Double = 10.25
+
+val fixedPoint = (amount * 100).toInt
+//fixedPoint: Int = 1025
+```
+
+
+
