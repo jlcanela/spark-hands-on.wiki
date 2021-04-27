@@ -320,3 +320,22 @@ def multiplyByTwo(l: Long) = if (l < (Long.MaxValue/2)) {
 } 
 ```
 
+## Combining functions returning an Option
+
+```
+def composedFunction(s: String) = convertToValue(s).map(multiplyByTwo)
+composedFunction("1")
+```
+
+The problem is that the Option Data Type is nested. 
+```
+composedFunction("1")
+// Option[Option[Long]] = Some(Some(2))
+```
+
+A quick fix is to "flatten" the result: 
+```
+def composedFunction(s: String) = convertToValue(s).map(multiplyByTwo).flatten
+composedFunction("1")
+// Some(2)
+``` 
