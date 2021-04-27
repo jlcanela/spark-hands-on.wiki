@@ -302,5 +302,21 @@ scala> convertToValue("10a")
 // : Option[Long] = None
 ```
 
+## Another issue with overflow
 
+If we multiply by 2 the biggest long:
+```
+def multiplyByTwo(l: Long) = l * 2
+multiplyByTwo(Long.MaxValue)
+// Long = -2
+```
+
+We could consider a safer implementation: 
+```
+def multiplyByTwo(l: Long) = if (l < (Long.MaxValue/2)) { 
+  Some(l * 2) 
+} else { 
+  None 
+} 
+```
 
