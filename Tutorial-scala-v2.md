@@ -1,7 +1,10 @@
+# Data types
 
 A data type is associated to any data: 
 
 More details about types system in scala : https://docs.scala-lang.org/tour/unified-types.html
+
+## Anyval data types
 
 Here are some examples of AnyVal values (Double, Float, Long, Int, Short, Byte, Unit, Boolean, Char)
 
@@ -35,14 +38,16 @@ res4: Double = 1.0
 res5: Char = c
 ```
 
+## AnyRef Data types
+
 AnyRef values that references an "Object" in memory (aka, a Pointer)
 
 A case class is class having multiple members or attributes. 
 Example of a Person case class: 
 case class Person(firstName: String, lastName: String)
 
-
-```> case class Person(firstName: String, lastName: String)
+```
+> case class Person(firstName: String, lastName: String)
 defined class Person
 > val johnDoe = Person("John", "Doe")
 johnDoe: Person = Person(John,Doe)
@@ -65,6 +70,8 @@ It is possible to extract a field from a tuple
 > val lastName = tupleJohn._2
 lastName: String = Doe
 ```
+
+## Arrays
 
 An array is an array of values 
 ```
@@ -106,6 +113,8 @@ val arrString2 = dataToProcess.map(convertToString)
 arrString2: Array[String] = Array(1, 2, 3)
 ```
 
+## Focus on functions
+
 it is possible to define directly an anonymous function: 
 ```
 dataToProcess.map(anything => anything.toString)
@@ -141,6 +150,8 @@ dataToProcess.map(convertIntToString)
  required: Any => ?
        dataToProcess.map(convertIntToString)
 ```
+
+## Product Type
 
 A case class is a "Product" class, it provides a set of functions
 - allowing safe use of object inside hash collections such as HashMap
